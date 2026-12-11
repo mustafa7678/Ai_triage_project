@@ -1,0 +1,264 @@
+{
+  "task": "Synthetic primary specialty",
+  "target": "primary_specialty",
+  "rows_used": 30000,
+  "training_rows": 27000,
+  "test_rows": 3000,
+  "number_of_classes": 11,
+  "accuracy": 0.978,
+  "macro_f1": 0.9758,
+  "weighted_f1": 0.978,
+  "class_distribution": {
+    "Orthopedics": 4457,
+    "Gastroenterology": 4130,
+    "Cardiology": 3985,
+    "Neurology": 3723,
+    "General Medicine": 3212,
+    "Pulmonology": 2677,
+    "Dermatology": 2103,
+    "ENT": 2001,
+    "Urology": 1523,
+    "Psychiatry": 1288,
+    "OB/GYN": 901
+  },
+  "classification_report": {
+    "Cardiology": {
+      "precision": 0.9751861042183623,
+      "recall": 0.9849624060150376,
+      "f1-score": 0.9800498753117207,
+      "support": 399.0
+    },
+    "Dermatology": {
+      "precision": 0.971830985915493,
+      "recall": 0.9857142857142858,
+      "f1-score": 0.9787234042553191,
+      "support": 210.0
+    },
+    "ENT": {
+      "precision": 0.98,
+      "recall": 0.98,
+      "f1-score": 0.98,
+      "support": 200.0
+    },
+    "Gastroenterology": {
+      "precision": 0.9692671394799054,
+      "recall": 0.9927360774818402,
+      "f1-score": 0.9808612440191388,
+      "support": 413.0
+    },
+    "General Medicine": {
+      "precision": 0.9752321981424149,
+      "recall": 0.9813084112149533,
+      "f1-score": 0.9782608695652174,
+      "support": 321.0
+    },
+    "Neurology": {
+      "precision": 0.9834710743801653,
+      "recall": 0.9596774193548387,
+      "f1-score": 0.9714285714285714,
+      "support": 372.0
+    },
+    "OB/GYN": {
+      "precision": 0.9886363636363636,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9775280898876404,
+      "support": 90.0
+    },
+    "Orthopedics": {
+      "precision": 0.9909502262443439,
+      "recall": 0.9820627802690582,
+      "f1-score": 0.9864864864864865,
+      "support": 446.0
+    },
+    "Psychiatry": {
+      "precision": 0.9609375,
+      "recall": 0.9534883720930233,
+      "f1-score": 0.9571984435797666,
+      "support": 129.0
+    },
+    "Pulmonology": {
+      "precision": 0.9886792452830189,
+      "recall": 0.9776119402985075,
+      "f1-score": 0.9831144465290806,
+      "support": 268.0
+    },
+    "Urology": {
+      "precision": 0.9605263157894737,
+      "recall": 0.9605263157894737,
+      "f1-score": 0.9605263157894737,
+      "support": 152.0
+    },
+    "accuracy": 0.978,
+    "macro avg": {
+      "precision": 0.9767924684626855,
+      "recall": 0.9749776977179714,
+      "f1-score": 0.9758343406229468,
+      "support": 3000.0
+    },
+    "weighted avg": {
+      "precision": 0.9780866384572723,
+      "recall": 0.978,
+      "f1-score": 0.9779881495264018,
+      "support": 3000.0
+    }
+  },
+  "confusion_matrix_labels": [
+    "Cardiology",
+    "Dermatology",
+    "ENT",
+    "Gastroenterology",
+    "General Medicine",
+    "Neurology",
+    "OB/GYN",
+    "Orthopedics",
+    "Psychiatry",
+    "Pulmonology",
+    "Urology"
+  ],
+  "confusion_matrix": [
+    [
+      393,
+      2,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      207,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      196,
+      0,
+      0,
+      2,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      410,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      315,
+      2,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      4,
+      2,
+      3,
+      3,
+      1,
+      357,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      87,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      0,
+      438,
+      0,
+      0,
+      2
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      3,
+      0,
+      1,
+      0,
+      123,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      0,
+      262,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      146
+    ]
+  ],
+  "note": "Held-out evaluation on synthetic data; this is not clinical validation."
+}

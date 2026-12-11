@@ -1,0 +1,22 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+
+# Secrets
+.env
+.env.*
+
+# Large trained models
+*.joblib
+
+# Dataset files
+nhamcs_2022_ed_with_specialty_processed.csv
+2022 National Hospital Ambulatory Medical Care Survey Emergency Department Public Use Data File.pdf
