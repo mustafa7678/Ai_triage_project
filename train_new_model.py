@@ -1,4 +1,4 @@
-"""Train triage and specialty models from the synthetic ED triage CSV.
+"""Train triage and specialty models from the medical ED triage CSV.
 
 The models use intake-time demographic, clinical, and reason-for-visit fields.
 Post-intake outcomes and visit timing fields are excluded to reduce leakage.
@@ -20,7 +20,7 @@ from sklearn.metrics import (
     confusion_matrix,
     f1_score,
 )
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import GridSearchCV, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
@@ -167,6 +167,20 @@ def make_model(target, training_labels):
     ])
 
 
+def make_param_grid(target):
+    if target == "IMMEDR":
+        return {
+            "classifier__n_estimators": [0, 300],
+            "classifier__max_depth": [None, 20],
+            "classifier__min_samples_leaf": [1, 2],
+        }
+    return {
+        "classifier__n_estimators": [0, 300],
+        "classifier__max_depth": [None, 20],
+        "classifier__min_samples_leaf": [1, 2],
+    }
+
+
 def train_model(frame, target, model_file, metrics_file, task_name):
     clean = frame.dropna(subset=[target]).copy()
     labels = clean[target]
@@ -184,7 +198,20 @@ def train_model(frame, target, model_file, metrics_file, task_name):
         f"Training {task_name}: {len(x_train):,} training rows, "
         f"{len(x_test):,} test rows"
     )
-    model.fit(x_train, y_train)
+    search = GridSearchCV(
+        model,
+        param_grid=make_param_grid(target),
+        scoring="f1_macro",
+        cv=3,
+        n_jobs=-1,
+        refit=True,
+    )
+    search.fit(x_train, y_train)
+    model = search.best_estimator_
+    print(
+        f"{task_name}: best CV macro-F1="
+        f"{search.best_score_:.4f}, parameters={search.best_params_}"
+    )
     predictions = model.predict(x_test)
     classes = model.named_steps["classifier"].classes_.tolist()
     matrix = confusion_matrix(y_test, predictions, labels=classes)
@@ -223,6 +250,12 @@ def train_model(frame, target, model_file, metrics_file, task_name):
         "training_rows": int(len(x_train)),
         "test_rows": int(len(x_test)),
         "number_of_classes": int(len(classes)),
+        "grid_search": {
+            "cv_folds": 3,
+            "scoring": "f1_macro",
+            "best_cv_macro_f1": round(float(search.best_score_), 4),
+            "best_parameters": search.best_params_,
+        },
         "accuracy": round(float(accuracy_score(y_test, predictions)), 4),
         "macro_f1": round(float(f1_score(
             y_test, predictions, average="macro"
@@ -239,7 +272,7 @@ def train_model(frame, target, model_file, metrics_file, task_name):
         "confusion_matrix_labels": classes,
         "confusion_matrix": matrix.tolist(),
         "note": (
-            "Held-out evaluation on synthetic data; this is not clinical "
+            "Held-out evaluation on medical data; this is not clinical "
             "validation."
         ),
     }
@@ -282,16 +315,16 @@ def main():
     train_model(
         triage_data,
         "IMMEDR",
-        "synthetic_triage_model.joblib",
-        "synthetic_triage_metrics.json",
-        "Synthetic triage immediacy",
+        "medical_triage_model.joblib",
+        "medical_triage_metrics.json",
+        "Medical triage immediacy",
     )
     train_model(
         specialty_data,
         "primary_specialty",
-        "synthetic_specialty_model.joblib",
-        "synthetic_specialty_metrics.json",
-        "Synthetic primary specialty",
+        "medical_specialty_model.joblib",
+        "medical_specialty_metrics.json",
+        "Medical primary specialty",
     )
 
 

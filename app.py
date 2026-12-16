@@ -171,9 +171,9 @@ def predict(bundle, values, task):
 
 @app.route("/", methods=["GET", "POST"])
 def index():
-    triage_bundle = load_bundle("synthetic_triage_model.joblib")
+    triage_bundle = load_bundle("medical_triage_model.joblib")
     specialty_bundle = load_bundle("specialty_model.joblib")
-    triage_metrics = load_metrics("synthetic_triage_metrics.json")
+    triage_metrics = load_metrics("medical_triage_metrics.json")
     specialty_metrics = load_metrics("specialty_model.json")
     values = default_values()
     errors, triage_result, specialty_result = [], None, None

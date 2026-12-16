@@ -1,0 +1,118 @@
+{
+  "task": "Medical triage immediacy",
+  "target": "IMMEDR",
+  "rows_used": 30000,
+  "training_rows": 27000,
+  "test_rows": 3000,
+  "number_of_classes": 5,
+  "grid_search": {
+    "cv_folds": 3,
+    "scoring": "f1_macro",
+    "best_cv_macro_f1": 0.8394,
+    "best_parameters": {
+      "classifier__max_depth": null,
+      "classifier__min_samples_leaf": 1,
+      "classifier__n_estimators": 100
+    }
+  },
+  "accuracy": 0.872,
+  "macro_f1": 0.8496,
+  "weighted_f1": 0.8715,
+  "class_distribution": {
+    "3": 12486,
+    "4": 9592,
+    "2": 3958,
+    "5": 3049,
+    "1": 915
+  },
+  "classification_report": {
+    "1": {
+      "precision": 0.958904109589041,
+      "recall": 0.7692307692307693,
+      "f1-score": 0.8536585365853658,
+      "support": 91.0
+    },
+    "2": {
+      "precision": 0.8383084577114428,
+      "recall": 0.851010101010101,
+      "f1-score": 0.8446115288220551,
+      "support": 396.0
+    },
+    "3": {
+      "precision": 0.895429899302866,
+      "recall": 0.9255404323458767,
+      "f1-score": 0.9102362204724409,
+      "support": 1249.0
+    },
+    "4": {
+      "precision": 0.8716861081654295,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.8643533123028391,
+      "support": 959.0
+    },
+    "5": {
+      "precision": 0.7938144329896907,
+      "recall": 0.7573770491803279,
+      "f1-score": 0.7751677852348994,
+      "support": 305.0
+    },
+    "accuracy": 0.872,
+    "macro avg": {
+      "precision": 0.8716286015516941,
+      "recall": 0.8320602417819865,
+      "f1-score": 0.84960547668352,
+      "support": 3000.0
+    },
+    "weighted avg": {
+      "precision": 0.8718942490827054,
+      "recall": 0.872,
+      "f1-score": 0.8714583775359825,
+      "support": 3000.0
+    }
+  },
+  "confusion_matrix_labels": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "confusion_matrix": [
+    [
+      70,
+      20,
+      1,
+      0,
+      0
+    ],
+    [
+      3,
+      337,
+      55,
+      1,
+      0
+    ],
+    [
+      0,
+      45,
+      1156,
+      46,
+      2
+    ],
+    [
+      0,
+      0,
+      79,
+      822,
+      58
+    ],
+    [
+      0,
+      0,
+      0,
+      74,
+      231
+    ]
+  ],
+  "note": "Held-out evaluation on medical data; this is not clinical validation."
+}
